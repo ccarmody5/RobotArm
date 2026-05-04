@@ -1,0 +1,32 @@
+<html>
+	<head>
+		<link rel="stylesheet" href='/static/style.css' />
+	</head>
+	<body>
+		<h1><a href="/">BrachioGraph</a></h1>
+		<div class="container">
+			<h2 class="centered">Logs:</h2>
+			<table id="mctbl">
+				<form action="/logs" method="post">
+					<tr>
+						<td>WebApp:</td>
+						<td><input type="submit" name="webApp" value="View"></td>
+						<td><input type="submit" name="webApp" value="Delete"></td>
+					</tr>
+					<tr>
+						<td>BrachioGraph:</td>
+						<td><input type="submit" name="brachioGraph" value="View"></td>
+						<td><input type="submit" name="brachioGraph" value="Delete"></td>
+					</tr>
+				</form>
+			</table>
+		</div>
+		<div>
+		{% if status == 's' %}
+			<h2 class="success">{{message}}</h2>
+		{% else %}
+			<h2 class="error">{{message}}</h2>
+		{% endif %}
+		</div>
+	</body>
+</html>

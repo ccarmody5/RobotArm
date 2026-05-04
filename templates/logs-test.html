@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Bot Control</title>
+		<link rel="stylesheet" href='/static/style.css' />
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	</head>
+	
+	<body>
+		<section1>
+			<nav1>
+				<h1><a href="/">Bot Arm</a></h1>
+				<a href="/logs">Logs</a><br>
+				<a href="/settings">Settings</a><br>
+				<br><b>CPU Temp: {{cpuTemp}}C</b>
+				<br>High: {{cpuHigh}}C 
+				<br>Low: {{cpuLow}}C
+			</nav1>
+
+			<article1>
+				<div class="container1">
+					<h2 class="centered">Logs:</h2>
+					<table id="mctbl">
+						<form action="/logs" method="post">
+							<tr>
+								<td>WebApp:</td>
+								<td><input type="submit" class="btn btn-info btn-sm" name="webApp" value="Load"></td>
+								<td><input type="submit" class="btn btn-info btn-sm" name="webApp" value="Delete"></td>
+							</tr>
+						</form>
+					</table>
+				</div>
+				<div>
+				{% if status == 'e' %}
+					<h2 class="error">{{message}}</h2>
+				{% endif %}
+				</div>
+				<br>
+				<div class="log1">
+					<pre>
+						{{message}}
+					</pre>
+				</div>
+			</article1>
+		</section1>
+	</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Bot Control</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href='/static/css/style.css' />
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+		<script src="{{ url_for('static', filename="js/control.js") }}"></script>
+	</head>
+	
+	<body>
+		<section1>
+			<nav1>
+				<h1><a href="/">Bot Arm</a></h1>
+				<a href="/logs">Logs</a><br>
+				<a href="/settings">Settings</a><br>
+				<br><b>CPU Temp: {{cpuTemp}}C</b>
+				<br>High: {{cpuHigh}}C 
+				<br>Low: {{cpuLow}}C
+				<h3 class="error">{{message}}</h3>
+			</nav1>
+
+			<article1>
+				<table id="mctbl">
+					<form action="/control_arm" method="post">
+						<tr>
+							<th colspan=4>Manual Control</th>
+						</tr>
+						<tr>
+							<td colspan=4>Movement degrees:
+								<input id="move_deg" type="number" name="move_deg" value={{move_deg}} min="0" max="180">
+							</td>
+						</tr>
+						<tr>
+							<td colspan=2>Lift Position: {{liftPos}}</td>
+							<td colspan=2>Reach Position: {{reachPos}}</td>
+						</tr>	
+						<tr>
+							<td colspan=3><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Lift+" value="Lift+"></td>
+							<td>Gripper: {{gripPos}}</td>
+						</tr>
+						<tr>
+							<td><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Reach-" value="Reach-"></td>
+							<td><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Home" value="Home"></td>
+							<td><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Reach" value="Reach+"></td>
+							<td><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Grip" value="Close"></td>
+						</tr>
+						<tr>
+							<td colspan=3><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Lift-" value="Lift-"></td>
+							<td><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Grip" value="Open"></td>
+						</tr>
+						<tr>
+							<td colspan=2>Base Position: {{basePos}}</td>
+							<td colspan=1><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Base" value="Base-"></td>
+							<td colspan=1><input type="submit" class="btn btn-info btn-sm" name="mcdir" id="Base" value="Base+"></td>
+						</tr>
+						<tr>
+							<td colspan=2>Gate Position: {{gatePos}}</td>
+							<td colspan=1><input type="submit" class="btn btn-info btn-sm" name="ga_close" id="ga_close" value="Close"></td>
+							<td colspan=1><input type="submit" class="btn btn-info btn-sm" name="ga_open" id="ga_open" value="Open"></td>
+						</tr>
+					</form>
+				</table>
+					<br>
+					<!-- AUTO SET-UP -->
+				<table id="mctbl">
+					<form action="/auto_control" method="post">
+						<!-- SETUP -->	
+						<tr>
+							<th colspan=5>Auto Control Setup</th>
+						</tr>
+						<tr>
+							<td colspan=1>Position:</td>
+							<td colspan=1>Lift:</td>
+							<td colspan=1>Reach:</td>
+							<td colspan=1>Base:</td>
+							<td colspan=1>
+								<input type="submit" class="btn btn-info btn-sm" name="save" value="Save Setup">
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Pick Up</td>
+							<td colspan=1>
+								<input id="p_lift" type="number" name="p_lift" value={{p_lift}} min="0" max="180">
+							</td>
+							<td colspan=1>
+								<input id="p_reach" type="number" name="p_reach" value={{p_reach}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="p_base" type="number" name="p_base" value={{p_base}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input type="submit" class="btn btn-info btn-sm" name="p_go_to" value="Go To">
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Clear</td>
+							<td colspan=1>
+								<input id="c_lift" type="number" name="c_lift" value={{c_lift}} min="0" max="180"></td>	
+							</td>
+							<td colspan=1>
+								<input id="c_reach" type="number" name="c_reach" value={{c_reach}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="c_base" type="number" name="c_base" value={{c_base}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input type="submit" class="btn btn-info btn-sm" name="c_go_to" value="Go To">
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Drop Off</td>
+							<td colspan=1>
+								<input id="d_lift" type="number" name="d_lift" value={{d_lift}} min="0" max="180"></td>	
+							</td>
+							<td colspan=1>
+								<input id="d_reach" type="number" name="d_reach" value={{d_reach}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="d_base" type="number" name="d_base" value={{d_base}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input type="submit" class="btn btn-info btn-sm" name="d_go_to" value="Go To">
+							</td>
+						</tr>	
+						<tr>
+							<td colspan=3>
+								Number of cycles:
+								<input id="a_cycles" type="number" name="a_cycles" value={{a_cycles}} min="0" max="100"></td>
+							</td>
+							<td colspan=2>
+								<input type="submit" class="btn btn-info btn-bg" name="run" onclick="runProgress()" data-toggle="modal" data-target="#runModal" value="Run">
+							</td>
+						</tr>
+					</form>
+				</table>
+			</article1>
+		</section1>
+	</body>
+</html>
+
+<!-- Modal -->
+<div id="runModal" class="modal fade" role="dialog">
+	<div class="modal-dialog">
+		<!-- Modal content-->
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h4 class="modal-title">Arm is running!</h4>
+			</div>
+			<div id="runProgress">
+				<div id="runBar"></div>
+			</div>
+			<div class="modal-body">
+				<p>Please wait...</p>
+				<form action="/auto_control" method="post">
+					<input type="submit" class="btn btn-info btn-sm" name="stop" value="Stop Cycle"> 
+				</form>
+				<p>document.getElementById("cycles")</p>
+			</div>
+		</div>
+	</div>
+</div>

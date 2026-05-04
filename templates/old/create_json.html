@@ -1,0 +1,56 @@
+<html>
+	<head>
+		<link rel="stylesheet" href='/static/style.css' />
+	</head>
+	<body>
+		<h1><a href="/">BrachioGraph</a></h1>
+		<div class="container">
+			<form enctype = "multipart/form-data" action = "/process_files" method = "post">
+				<h2 class="center">Upload JPG:</h2>
+				<input type = "file" name = "file" required/>
+				<p>
+					<input type="submit" name="submit" value="Upload" />
+				</p>
+			</form>
+		</div>
+		<div class="container">
+			<h2 class="center">Create JSON:</h2>
+			<form action = "/process_files" method = "post">
+				<select name="fjpg" id="fjpg" required>
+					{% for jpg in jpg_list %}
+						<option  value={{jpg}}>{{jpg}}</option>"
+					{% endfor %}
+				</select>
+				<p>				
+				<label for="contours">Contours:</label>
+				<input type="number" id="contours" name="contours" placeholder=2 min=".5" max="4" step=0.5 >				
+				<label for="hatch">Hatch:</label>
+				<input type="number" id="hatch" name="hatch" placeholder=16 min="8" max="16" >	
+				<p><input type="submit" name="submit" value = "Create" />
+				<input type="submit" name="submit" value="Delete JPG"/></p>				
+			</form>
+		</div>
+		<div class="container">
+			<h2 class="center">Run JSON:</h2>
+			<form action = "/process_files" method = "post">
+				<select name="fjson" id="fjson" required>
+					{% for json in json_list %}
+						<option  value={{json}}>{{json}}</option>"
+					{% endfor %}
+				</select>
+				<p>
+				<label for="layers">Layers:</label>
+				<input type="number" id="layers" name="layers" placeholder="1" min="1" max="5">
+				<label for="interpolate">Interpolate:</label>
+				<input type="number" id="interpolate" name="interpolate" placeholder="10" min="0" max="20"></p>
+				<p><input type="submit" name="submit" value="Run"/>
+				<input type="submit" name="submit" value="Delete JSON"/></p>
+			</form>
+		</div>
+		{% if status == 's' %}
+			<h2 class="success">{{message}}</h2>
+		{% else %}
+			<h2 class="error">{{message}}</h2>
+		{% endif %}
+	</body>
+</html>

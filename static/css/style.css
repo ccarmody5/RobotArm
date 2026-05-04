@@ -1,0 +1,138 @@
+body1 {
+	background: #c5c7c4;
+	padding-top: 10;
+	padding-left: 10;
+}
+
+h2.center{
+	text-align: center;
+}
+
+h2.success{
+	text-align: center;
+	color: green;
+}
+
+h2.error{
+	text-align: center;
+	color: red;
+}
+
+h3.error{
+	text-align: center;
+	color: red;
+}
+
+input[type=number] {
+    width: 70px;
+    text-align: center;
+}
+
+div.container1 {
+  margin: auto;
+  width: 50%;	
+  border: 2px outset red;
+  background-color: lightblue;
+  text-align: center;
+  padding: 0px; #10
+}
+
+div.log1 {
+  margin: auto;
+  width: 50%;
+  height: 75%;
+  background-color: #dbdbdb;
+  overflow: scroll;
+}
+
+table.centered{
+  margin-left: auto;
+  margin-right: auto;	
+}
+
+#filetbl {
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+}
+
+#filetbl th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #4CAF50;
+  color: white;
+}
+
+#filetbl td, #filetbl th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#mctbl {
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  margin: auto;
+}
+
+#mctbl th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #4CAF50;
+  color: white;
+}
+
+#mctbl td, #mctbl th {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  width: 150px;
+}
+
+section1 {
+  display: -webkit-flex;
+  display: flex;
+}
+
+/* Style the navigation menu */
+nav1 {
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  background: #ccc;
+  padding: 10px;
+}
+
+/* Style the list inside the menu */
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* Style the content */
+article1 {
+  -webkit-flex: 3;
+  -ms-flex: 3;
+  flex: 3;
+  background-color: #f1f1f1;
+  padding: 50px 10px;
+}
+
+/* Style the footer */
+footer {
+  background-color: #777;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+#runProgress {
+  width: 100%;
+  background-color: grey;
+}
+
+#runBar {
+  width: 1%;
+  height: 30px;
+  background-color: green;
+}

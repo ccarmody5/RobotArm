@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Bot Settings</title>
+		<link rel="stylesheet" href='/static/css/style.css' />
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	</head>
+	
+	<body>
+		<section1>
+			<nav1>
+				<h1><a href="/">Bot Arm</a></h1>
+				<a href="/control_arm">Control Arm</a><br>
+				<a href="/logs">Logs</a><br>
+				<br><b>CPU Temp: {{cpuTemp}}C</b>
+				<br>High: {{cpuHigh}}C 
+				<br>Low: {{cpuLow}}C
+				<h2 class="error">{{message}}</h2>
+			</nav1>
+
+			<article1>	
+				<table id="mctbl">
+					<form action="/settings" method="post">
+						<tr>
+							<th colspan=4>Settings</th>
+						</tr>
+						<tr>
+							<td colspan=1>Servo:</td>
+							<td colspan=1>Channel:</td>
+							<td colspan=1>Home Position:</td>
+							<td colspan=1>Speed:</td>
+						</tr>
+						<tr>
+							<td colspan=1>Lift</td>
+							<td colspan=1>
+								<input id="l_ch" type="number" name="l_ch" value={{l_ch}} min="0" max="40"></td>	
+							</td>
+							<td colspan=1>
+								<input id="l_home" type="number" name="l_home" value={{l_home}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="l_speed" type="number" name="l_speed" value={{l_speed}} step="0.001"></td>
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Reach</td>
+							<td colspan=1>
+								<input id="r_ch" type="number" name="r_ch" value={{r_ch}} min="0" max="40"></td>	
+							</td>
+							<td colspan=1>
+								<input id="r_home" type="number" name="r_home" value={{r_home}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="r_speed" type="number" name="r_speed" value={{r_speed}} step="0.001"></td>
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Base</td>
+							<td colspan=1>
+								<input id="b_ch" type="number" name="b_ch" value={{b_ch}} min="0" max="40"></td>	
+							</td>
+							<td colspan=1>
+								<input id="b_home" type="number" name="b_home" value={{b_home}} min="0" max="180"></td>
+							</td>
+							<td colspan=1>
+								<input id="b_speed" type="number" name="b_speed" value={{b_speed}} step="0.001"></td>
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Gripper:</td>
+							<td colspan=1>
+								<input id="g_ch" type="number" name="g_ch" value={{g_ch}} min="0" max="40"></td>	
+							</td>
+							<td colspan=1>Open: 
+								<input id="g_open" type="number" name="g_open" value={{g_open}} min="0" max="180">
+								Close: 
+								<input id="g_close" type="number" name="g_close" value={{g_close}} min="0" max="180">
+							</td>
+							<td colspan=1>
+								<input id="g_speed" type="number" name="g_speed" value={{g_speed}} step="0.001"></td>
+							</td>
+						</tr>
+						<tr>
+							<td colspan=1>Gate:</td>
+							<td colspan=1>
+								<input id="ga_ch" type="number" name="ga_ch" value={{ga_ch}} min="0" max="40"></td>	
+							</td>
+							<td colspan=1>Open: 
+								<input id="ga_open" type="number" name="ga_open" value={{ga_open}} min="0" max="180">
+								Close:
+								<input id="ga_close" type="number" name="ga_close" value={{ga_close}} min="0" max="180">
+							</td>
+							<td colspan=1>
+								<input id="ga_speed" type="number" name="ga_speed" value={{ga_speed}} step="0.001"></td>
+							</td>
+						</tr>
+						<tr>
+							<td colspan=4><input type="submit" class="btn btn-info btn-sm" name="save" value="Save"></td>
+						</tr>
+					</form>
+				</table>
+				<h2 class="error">{{message}}</h2>
+			</article1>
+		</section1>
+	</body>
+</html>
